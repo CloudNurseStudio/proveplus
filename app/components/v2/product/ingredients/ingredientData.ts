@@ -78,7 +78,7 @@ const VITAMIN_C: Ingredient = {
   },
 };
 
-export const PRODUCT_INGREDIENTS: Record<'flowpro' | 'allerpro' | 'lumipro' | 'bloompro', ProductIngredients> = {
+export const PRODUCT_INGREDIENTS: Record<'flowpro' | 'allerpro' | 'lumipro' | 'bloompro' | 'slinepro', ProductIngredients> = {
   flowpro: {
     accent: { solid: '#5d6fcd', deep: '#4554a4', soft: '#e9edff', surface: '#e5ecfe' },
     fdaNumber: '10-3-11368-5-0001',
@@ -534,6 +534,96 @@ export const PRODUCT_INGREDIENTS: Record<'flowpro' | 'allerpro' | 'lumipro' | 'b
         amountMg: 1,
         amount: '1 mg',
         category: 'other',
+      },
+    ],
+  },
+  // Per-sachet amounts and additives from the SLINEPRO product information sheet.
+  slinepro: {
+    accent: { solid: '#a94e38', deep: '#863b2b', soft: '#fceee8', surface: '#fcece5' },
+    fdaNumber: '10-3-11368-5-0005',
+    additives: [
+      { en: 'Sweeteners (INS 968, INS 955)', th: 'สารให้ความหวาน (INS 968, INS 955)' },
+      { en: 'Humectants (INS 412, INS 414)', th: 'สารคงความชุ่มชื้น (INS 412, INS 414)' },
+      { en: 'Acidity regulators (INS 330, INS 296)', th: 'สารควบคุมความเป็นกรด (INS 330, INS 296)' },
+      { en: 'Nature-identical flavoring', th: 'แต่งกลิ่นเลียนธรรมชาติ' },
+    ],
+    ingredients: [
+      {
+        name: { en: 'Resistant maltodextrin', th: 'รีซิสแทนท์ มอลโทเดกซ์ทริน' },
+        detail: { en: '100%', th: '100%' },
+        amountMg: 700,
+        amount: '700 mg',
+        category: 'prebiotic',
+      },
+      {
+        name: { en: 'Yogurt powder', th: 'โยเกิร์ตผง' },
+        amountMg: 300.15,
+        amount: '300.15 mg',
+        category: 'other',
+      },
+      {
+        name: { en: 'Orange juice powder', th: 'ผงน้ำส้ม' },
+        amountMg: 150,
+        amount: '150 mg',
+        category: 'other',
+      },
+      {
+        name: { en: 'Inactivated yeast', th: 'ยีสต์ที่ผ่านการทำให้ไม่ทำงาน' },
+        detail: { en: 'Saccharomyces cerevisiae', th: 'Saccharomyces cerevisiae' },
+        amountMg: 108,
+        amount: '108 mg',
+        category: 'other',
+      },
+      {
+        name: { en: 'Fructooligosaccharide', th: 'ฟรุกโตโอลิโกแซคคาไรด์' },
+        detail: { en: 'FOS 95%', th: 'FOS 95%' },
+        amountMg: 100,
+        amount: '100 mg',
+        category: 'prebiotic',
+      },
+      {
+        name: { en: 'Pumpkin seed protein', th: 'โปรตีนจากเมล็ดฟักทอง' },
+        amountMg: 100,
+        amount: '100 mg',
+        category: 'other',
+      },
+      {
+        name: { en: 'Rice bran powder', th: 'ผงรำข้าว' },
+        amountMg: 60,
+        amount: '60 mg',
+        category: 'other',
+      },
+      {
+        name: { en: 'Bacillus coagulans', th: 'บาซิลลัส โคแอกกูแลน' },
+        detail: { en: 'BC198', th: 'BC198' },
+        amountMg: 32,
+        amount: '32 mg',
+        category: 'probiotic',
+      },
+      {
+        name: { en: 'Lactobacillus paracasei', th: 'แล็กโทบาซิลลัส พาราคาเซอิ' },
+        detail: { en: 'S38', th: 'S38' },
+        amountMg: 32,
+        amount: '32 mg',
+        category: 'probiotic',
+      },
+      {
+        name: { en: 'Green tea extract', th: 'สารสกัดจากชาเขียว' },
+        amountMg: 15,
+        amount: '15 mg',
+        category: 'other',
+      },
+      {
+        name: { en: 'Bifidobacterium longum', th: 'บิฟิโดแบคทีเรียม ลองกัม' },
+        amountMg: 3,
+        amount: '3 mg',
+        category: 'probiotic',
+      },
+      {
+        name: { en: 'Lactobacillus acidophilus', th: 'แล็กโทบาซิลลัส แอซิโดฟิลัส' },
+        amountMg: 3,
+        amount: '3 mg',
+        category: 'probiotic',
       },
     ],
   },

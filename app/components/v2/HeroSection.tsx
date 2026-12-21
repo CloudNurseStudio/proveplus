@@ -83,10 +83,10 @@ export function HeroSection() {
           className="relative w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] md:w-[424px] md:h-[424px]"
         >
           <picture className="absolute inset-0 w-full h-full">
-            <source srcSet="/images/hero/sku-gut-re.webp" type="image/webp" />
+            <source srcSet="/images/hero/slinepro-new.webp" type="image/webp" />
             <img
-              src="/images/hero/sku-gut-re.jpg"
-              alt="Prove+ BloomPro product"
+              src="/images/hero/slinepro-new.png"
+              alt="Prove+ SLINEPRO box and sachet with a New badge"
               className="object-contain w-full h-full"
             />
           </picture>
