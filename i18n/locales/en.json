@@ -376,6 +376,15 @@
       "fullName": "BLOOMPRO Cranberry Flavor Dietary Supplement Product (PROVE+ Brand)",
       "description": "prove+ BLOOMPRO Cranberry Flavor is a synbiotic formula with 6 probiotic strains and 2 prebiotics, providing 5,000+ million CFU per sachet.",
       "howToUse": "Take 1–2 sachets daily. No water is needed; suggested on an empty stomach."
+    },
+    "slinepro": {
+      "name": "prove+ SLINEPRO",
+      "subtitle": "Ready-to-eat synbiotic granules",
+      "flavor": "Orange",
+      "size": "Sachets",
+      "fullName": "SLINEPRO Orange Flavor Dietary Supplement Product (PROVE+ Brand)",
+      "description": "prove+ SLINEPRO is an orange-flavored synbiotic with four probiotic strains, including BC198 and S38, providing 1,000+ million CFU per sachet. The formula also contains prebiotic fiber, pumpkin seed protein, yeast powder and green tea extract.",
+      "howToUse": "Tear open the sachet and pour the granules directly into your mouth. No mixing is needed. Follow the directions on the product label."
     }
   },
   "blog": {

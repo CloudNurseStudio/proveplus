@@ -3,11 +3,12 @@
 import Image from 'next/image';
 import { Star, StarHalf, ShoppingCart } from 'lucide-react';
 import { motion } from 'framer-motion';
+import type { ReactNode } from 'react';
 import { useLocale } from '../LocaleProvider';
 
 interface ProductDetailsProps {
   productName: string;
-  fullName: string;
+  fullName: ReactNode;
   /** Omit both to hide the rating row (e.g. a product with no reviews yet). */
   rating?: number;
   reviewCount?: number;

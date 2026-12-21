@@ -29,6 +29,8 @@ export interface ProductConfig {
 const LUMIPRO_IMAGE = '/images/products/lumipro/lumipro-product.png';
 const LUMIPRO_BANNER = '/images/products/lumipro/PROVE_AW01.1-02.jpg';
 const BLOOMPRO_IMAGE = '/images/products/bloompro/SKU_BloomPro_RE_9.webp';
+const SLINEPRO_IMAGES = '/images/products/slinepro';
+const SLINEPRO_ARTWORK = '/images/blog/slinepro-probiotic-body-shape-launch';
 const LUMIPRO_GALLERY = [
   '/images/products/lumipro/1.jpg',
   '/images/products/lumipro/2.jpg',
@@ -126,6 +128,26 @@ export const PRODUCTS: ProductConfig[] = [
     homeCardImage: BLOOMPRO_IMAGE,
     badges: [BADGE_FINE_GRANULES, BADGE_ENCAPSULATION, BADGE_BLOOMPRO_CFU],
     surface: '#fde9ed',
+  },
+  {
+    id: 'slinepro',
+    shortName: 'SLINEPRO',
+    href: '/products/slinepro',
+    banner: `${SLINEPRO_ARTWORK}/slinepro-poster.webp`,
+    gallery: [
+      `${SLINEPRO_IMAGES}/slinepro-product.webp`,
+      `${SLINEPRO_ARTWORK}/cover.webp`,
+      `${SLINEPRO_ARTWORK}/ingredients.webp`,
+    ],
+    cardImage: `${SLINEPRO_IMAGES}/slinepro-card.webp`,
+    homeCardImage: `${SLINEPRO_IMAGES}/slinepro-card.webp`,
+    badges: [
+      `${SLINEPRO_IMAGES}/badge-fine-granules.webp`,
+      `${SLINEPRO_IMAGES}/badge-encapsulation.webp`,
+      `${SLINEPRO_IMAGES}/badge-cfu.webp`,
+      `${SLINEPRO_IMAGES}/badge-orange-flavor.webp`,
+    ],
+    surface: '#fcece5',
   },
 ];
 

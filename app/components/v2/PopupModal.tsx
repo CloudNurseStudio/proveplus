@@ -8,10 +8,10 @@ import {
 } from '@/components/ui/dialog';
 import Image from 'next/image';
 import { usePopupControl } from './PopupProvider';
+import type { HomepagePoster } from '../../lib/homepage-poster';
 
-const popupImageSrc = '/images/popup.jpg';
-
-export function PopupModal() {
+export function PopupModal({ poster }: { poster: HomepagePoster }) {
+  const { src, width, height, alt } = poster;
   const [isOpen, setIsOpen] = useState(false);
   const [isImageLoaded, setIsImageLoaded] = useState(false);
   const { hasShownPopup, markPopupAsShown } = usePopupControl();
@@ -49,7 +49,7 @@ export function PopupModal() {
       setIsImageLoaded(true);
     };
 
-    preload.src = popupImageSrc;
+    preload.src = src;
 
     if (preload.complete) {
       handleLoad();
@@ -61,18 +61,18 @@ export function PopupModal() {
     return () => {
       preload.removeEventListener('load', handleLoad);
     };
-  }, [hasShownPopup]);
+  }, [hasShownPopup, src]);
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent className="max-w-[90vw] max-h-[90vh] sm:max-w-[600px] p-0 bg-transparent border-none shadow-none overflow-auto [&>button]:text-white [&>button]:bg-black/20 [&>button]:hover:bg-black/40 [&>button]:rounded-full [&>button]:p-1 flex flex-col">
-        <DialogTitle className="sr-only">Special Offer</DialogTitle>
+        <DialogTitle className="sr-only">{alt}</DialogTitle>
         <div className="relative w-full flex-shrink-0">
           <Image
-            src={popupImageSrc}
-            alt="Special Offer Popup"
-            width={800}
-            height={800}
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
             className="w-full h-auto rounded-lg"
             priority
             onLoadingComplete={() => setIsImageLoaded(true)}

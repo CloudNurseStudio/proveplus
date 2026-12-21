@@ -1,6 +1,9 @@
 import { antiAgingPost } from './anti-aging-post';
 import { bloomproLaunchPost } from './bloompro-launch-post';
+import { slineproLaunchPost } from './slinepro-launch-post';
+import { visceralFatPost } from './visceral-fat-post';
 import { yearEndHealthCheckPost } from './year-end-health-check-post';
+import { yoYoEffectPost } from './yo-yo-effect-post';
 
 export interface BlogPost {
   slug: string;
@@ -23,6 +26,9 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  yoYoEffectPost,
+  visceralFatPost,
+  slineproLaunchPost,
   yearEndHealthCheckPost,
   bloomproLaunchPost,
   antiAgingPost,
