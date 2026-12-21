@@ -11,33 +11,32 @@ import { TestimonialsSection } from './components/v2/TestimonialsSection';
 import { EventsSection } from './components/v2/EventsSection';
 import { ScrollAnimatedElement } from './components/v2/ScrollAnimatedElement';
 import { PopupModal } from './components/v2/PopupModal';
+import { getHomepagePoster, shareImageSize } from './lib/homepage-poster';
 
 const previewHost = process.env.VERCEL_ENV === 'preview' ? process.env.VERCEL_URL : undefined;
 const homeUrl = previewHost ? `https://${previewHost}/` : 'https://www.proveplus-th.com/';
 
-export const metadata: Metadata = {
-  openGraph: {
-    type: 'website',
-    url: homeUrl,
-    images: [
-      {
-        url: new URL('images/bloompro-share.jpg', homeUrl),
-        width: 1200,
-        height: 630,
-        type: 'image/jpeg',
-        alt: 'Prove+ BLOOMPRO promotional poster',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { poster, shareFile } = await getHomepagePoster();
+  const image = {
+    url: new URL(`share/${shareFile}`, homeUrl),
+    ...shareImageSize,
+    type: 'image/jpeg',
+    alt: poster.alt,
+  };
 
-export default function HomePage() {
+  return {
+    openGraph: { type: 'website', url: homeUrl, images: [image] },
+    twitter: { card: 'summary_large_image', images: [image] },
+  };
+}
+
+export default async function HomePage() {
+  const { poster } = await getHomepagePoster();
+
   return (
     <div className="relative overflow-x-hidden min-h-screen w-screen bg-gradient-to-b from-white from-[4.238%] via-[#fef0ca] via-[47.881%] to-[#8fdafa]">
-      <PopupModal />
+      <PopupModal poster={poster} />
       {/* <div className="hidden sm:block">
         <ScrollAnimatedElement />
       </div> */}
