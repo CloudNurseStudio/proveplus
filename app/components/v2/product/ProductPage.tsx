@@ -23,8 +23,8 @@ export function ProductPage({ productId }: ProductPageProps) {
 
   const product = getProduct(productId);
   const copy = t.productPage[productId];
-  const slineproHeading = productId === 'slinepro' && locale === 'th'
-    ? copy.fullName.match(/^(.*?)(สลินโปร กลิ่นส้ม)\s+(\(.*\))$/)
+  const thaiHeading = locale === 'th' && (productId === 'slinepro' || productId === 'bloompro')
+    ? copy.fullName.match(/^(.*?)(สลินโปร|บลูมโปร)\s+(.+?)\s+(\(.*\))$/)
     : null;
 
   const handleOrderClick = () => {
@@ -83,13 +83,17 @@ export function ProductPage({ productId }: ProductPageProps) {
             <div className="flex flex-col gap-10">
               <ProductDetails
                 productName={copy.name}
-                fullName={slineproHeading ? (
+                fullName={thaiHeading ? (
                   <span className="block text-balance">
-                    <span className="block text-[0.86em]">{slineproHeading[1]}</span>
-                    <span className="mt-1 block whitespace-nowrap">{slineproHeading[2]}</span>
+                    <span className="block text-[0.86em]">{thaiHeading[1]}</span>
+                    <span className="mt-1 block">
+                      <span className="whitespace-nowrap">{thaiHeading[2]}</span>
+                      {' '}
+                      <span className="inline-block max-w-full">{thaiHeading[3]}</span>
+                    </span>
                     {' '}
                     <span className="mt-2 block text-[0.75em] font-semibold text-[#4554a4]">
-                      {slineproHeading[3]}
+                      {thaiHeading[4]}
                     </span>
                   </span>
                 ) : copy.fullName}
